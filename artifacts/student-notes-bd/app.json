@@ -1,0 +1,80 @@
+{
+  "expo": {
+    "name": "Student Notes BD",
+    "slug": "student-notes-bd",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "scheme": "studentnotesbd",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#006A4E"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.studentnotesbd.app",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.tricosoft.studentnotesbd",
+      "versionCode": 3,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#006A4E"
+      },
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "origin": "https://replit.com/"
+        }
+      ],
+      "expo-font",
+      "expo-web-browser",
+      "expo-secure-store",
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableProguardInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true,
+            "extraProguardRules": "-keep class com.facebook.hermes.unicode.** { *; }\n-keep class com.facebook.jni.** { *; }\n-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod\n-dontwarn okhttp3.**\n-dontwarn okio.**",
+            "minSdkVersion": 26,
+            "enableMinifyInReleaseBuilds": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4fbffc9b-ce67-44cb-8e00-2c9810757ffc"
+      },
+      "router": {
+        "origin": "https://replit.com/"
+      }
+    },
+    "owner": "tricosoft111"
+  }
+}

@@ -1,0 +1,21 @@
+uploads = []
+
+[[generated]]
+id = "eTScPFqcNPkiat38Tp1vb"
+uri = "file://artifacts/student-notes-bd/assets/images/icon.png"
+type = "image"
+title = "student notes bd app icon"
+
+[[outputs]]
+id = "BqbIYIXOdRSS0fwcbbsW1"
+uri = "file://artifacts/student-notes-bd/PRIVACY_POLICY.md"
+type = "text"
+title = "Privacy Policy — Student Notes BD (Google Play Ready)"
+logical_id = "42882b6c-31dd-4b4d-b57f-a7c53eb4d7b9"
+
+[[outputs]]
+id = "JfnMwx4z6VBI7IfQiswax"
+uri = "file://artifacts/student-notes-bd/DATA_SAFETY_PLAYSTORE.md"
+type = "text"
+title = "Play Store Data Safety — SDK লিস্ট, ডেটা স্টোরেজ ও Form পূরণ গাইড"
+logical_id = "441b9ccc-8bc4-48ea-81f4-ce0606401893"

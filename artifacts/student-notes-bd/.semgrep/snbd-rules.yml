@@ -1,0 +1,43 @@
+rules:
+  - id: snbd-hardcoded-secret
+    languages: [generic]
+    severity: ERROR
+    message: Possible hard-coded secret/password/token. Move it to an environment variable.
+    paths:
+      include: ["*.ts", "*.tsx", "*.js", "*.php"]
+    pattern-regex: (?i)(secret|passwd|password|api[_-]?key|private[_-]?key)\w*["']?\s*[:=,(]\s*["'][A-Za-z0-9/+_\-!#$%^&*]{12,}["']
+  - id: snbd-service-role-key-in-client
+    languages: [generic]
+    severity: ERROR
+    message: A Supabase secret/service_role key must NEVER be shipped in the app. Use the publishable key only.
+    pattern-regex: (service_role|sb_secret_[A-Za-z0-9_\-]+)
+  - id: snbd-cleartext-http-url
+    languages: [generic]
+    severity: WARNING
+    message: Cleartext http:// URL. Use https://.
+    paths:
+      include: ["*.ts", "*.tsx"]
+    pattern-regex: ["']http://(?!localhost|127\.0\.0\.1|10\.0\.2\.2)
+  - id: snbd-dangerous-html
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: Raw HTML injection (XSS risk).
+    pattern-either:
+      - pattern: <$X dangerouslySetInnerHTML={...} />
+      - pattern: $E.innerHTML = $V
+  - id: snbd-eval
+    languages: [typescript, javascript]
+    severity: ERROR
+    message: eval / new Function executes dynamic code.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: snbd-log-sensitive
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: Do not log tokens or passwords.
+    patterns:
+      - pattern: console.$M(..., $X, ...)
+      - metavariable-regex:
+          metavariable: $X
+          regex: (?i).*(token|password|secret).*

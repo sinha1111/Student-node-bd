@@ -1,0 +1,5 @@
+- [Expo Metro + server packages](metro-server-packages.md) — multer (or any server pkg with temp dirs) installed in workspace can break Metro; add blockList in metro.config.js.
+- [Express API response format](express-api-format.md) — Express returns `{ token, user }` on login/register (no `success` field); update_profile returns user object directly via PATCH.
+- [Npm workspace lock refresh](npm-workspace-lock-refresh.md) — remove stale node_modules metadata before regenerating a lockfile after changing a workspace dependency version.
+- [Mobile PDF URLs](mobile-pdf-urls.md) — uploaded note URLs must never expose localhost; normalize legacy links to the current public API host.
+- [Cross-platform confirmations](cross-platform-confirmations.md) — React Native Alert.alert does not show browser confirmations; use window.confirm on web.
